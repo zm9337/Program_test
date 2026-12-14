@@ -5,9 +5,46 @@
 
 ## 一、快速开始
 
-```bash
-cd 开发题3
+### 步骤一：进入项目目录
 
+```powershell
+cd "C:\Users\Romoss\Desktop\AI开发考核\开发题3"
+```
+
+### 步骤二：创建并激活虚拟环境
+
+> 本目录已预置 `.venv` 且依赖已装好。若 `.venv` 存在，可直接跳到「步骤三」；若已被删除或是首次部署，执行下面命令重建。
+
+```powershell
+# 1) 创建虚拟环境（只需执行一次，生成 .venv 目录）
+python -m venv .venv
+
+# 2) 激活（Windows PowerShell）
+.\.venv\Scripts\Activate.ps1
+
+# 3) 确认激活成功（输出路径中应包含 .venv）
+python -c "import sys; print(sys.executable)"
+```
+
+- 激活成功后命令行提示符前会出现 `(.venv)`。
+- 报「无法加载文件 Activate.ps1，因为在此系统上禁止运行脚本」时，先在当前窗口执行一次：
+  `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`
+- cmd 用 `.venv\Scripts\activate.bat`
+- macOS / Linux / Git Bash 用 `source .venv/bin/activate`
+
+### 步骤三：安装依赖
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+已预置的环境可跳过这一步。版本已锁定：fastapi 0.115.6 / uvicorn 0.34.0 / SQLAlchemy 2.0.36 / pydantic 2.10.4。
+
+### 步骤四：启动服务（三种方式任选一种）
+
+方式 A：一键脚本（推荐，脚本内部会自动创建或复用 `.venv`）
+
+```powershell
 # Windows
 powershell -ExecutionPolicy Bypass -File .\run.ps1
 
@@ -15,12 +52,21 @@ powershell -ExecutionPolicy Bypass -File .\run.ps1
 bash run.sh
 ```
 
-不想用脚本也可以两条命令：
+方式 B：虚拟环境已激活时手动启动
 
-```bash
-pip install -r requirements.txt
-uvicorn backend.main:app --reload --port 8001
+```powershell
+python -m uvicorn backend.main:app --reload --port 8001
 ```
+
+方式 C：不激活虚拟环境，直接指定解释器
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --reload --port 8001
+```
+
+启动成功的标志是终端出现 `Uvicorn running on http://127.0.0.1:8001`，并且提示「已创建默认管理员」/「已插入 18 条演示员工数据」（仅首次启动打印）。
+
+### 步骤五：打开页面并登录
 
 打开 http://127.0.0.1:8001/ ，使用默认账号登录：
 
@@ -29,6 +75,22 @@ uvicorn backend.main:app --reload --port 8001
 | `admin` | `admin123` |
 
 接口文档：http://127.0.0.1:8001/docs
+
+### 步骤六：自测（可选）
+
+保持服务运行，**另开一个终端**，重新进入目录并激活虚拟环境后执行：
+
+```powershell
+cd "C:\Users\Romoss\Desktop\AI开发考核\开发题3"
+.\.venv\Scripts\Activate.ps1
+python smoke_test.py
+```
+
+### 步骤七：停止服务与退出虚拟环境
+
+- 停止服务：在运行服务的终端按 `Ctrl+C`（用一键脚本启动的同样处理）
+- 退出虚拟环境：`deactivate`（直接关窗口也可以）
+
 
 ## 二、技术栈
 
@@ -136,6 +198,8 @@ python smoke_test.py
 
 ## 八、常见问题
 
-- **端口被占用**：`uvicorn backend.main:app --port 8002`，页面地址同步改为 8002。
+- **激活虚拟环境报「禁止运行脚本」**：先执行 `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`，或跳过激活直接用 `.\.venv\Scripts\python.exe -m uvicorn backend.main:app --port 8001` 运行。
+- **提示 `uvicorn` / `pip` 不是内部或外部命令**：说明虚拟环境没激活，改用 `python -m uvicorn ...`、`python -m pip ...` 的形式。
+- **端口被占用**：`python -m uvicorn backend.main:app --port 8002`，页面地址同步改为 8002。
 - **想重置数据**：删除 `backend/employee.db` 后重启，会自动重建并重新灌入 18 条演示数据。
 - **用 `file://` 直接打开 HTML**：会因同源策略导致接口 404，请通过后端地址访问（推荐），或改 `js/api.js` 里的请求地址为 `http://127.0.0.1:8001`。
