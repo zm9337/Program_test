@@ -62,6 +62,15 @@ app.add_middleware(
 )
 
 
+@app.middleware("http")
+async def no_cache_html(request: Request, call_next):
+    """页面不缓存，避免改版后浏览器仍显示旧的登录页。"""
+    response = await call_next(request)
+    if "text/html" in response.headers.get("content-type", ""):
+        response.headers["Cache-Control"] = "no-store, must-revalidate"
+    return response
+
+
 # --------------------------------------------------------------------------- #
 # 全局异常处理：统一返回格式
 # --------------------------------------------------------------------------- #
