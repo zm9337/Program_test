@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>员工列表 · 员工管理平台</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="app-header-inner">
+        <div class="app-brand"><span class="brand-mark">E</span>员工管理平台</div>
+        <nav class="nav">
+          <a href="index.html" class="active">员工列表</a>
+          <a href="stats.html">部门统计</a>
+        </nav>
+        <div class="header-user">
+          <span class="user-chip">
+            <span class="avatar" id="userAvatar">A</span>
+            <span id="userName">—</span>
+          </span>
+          <button class="btn btn-sm" id="logoutBtn" type="button">退出登录</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="page-head">
+        <div>
+          <h2 class="page-title">员工列表</h2>
+          <p class="page-desc">支持按姓名搜索、按部门与状态筛选，每页 10 条</p>
+        </div>
+        <button class="btn btn-primary" id="addBtn" type="button">+ 新增员工</button>
+      </div>
+
+      <section class="card">
+        <div class="toolbar">
+          <div class="search">
+            <input class="input" id="searchInput" placeholder="按姓名搜索" />
+          </div>
+          <select class="select" id="deptFilter">
+            <option value="">全部部门</option>
+          </select>
+          <select class="select" id="statusFilter">
+            <option value="">全部状态</option>
+            <option value="在职">在职</option>
+            <option value="离职">离职</option>
+          </select>
+          <button class="btn btn-sm" id="resetBtn" type="button">重置</button>
+        </div>
+
+        <div class="table-wrap" id="tableWrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>工号</th>
+                <th>姓名</th>
+                <th>部门</th>
+                <th>职位</th>
+                <th>手机号</th>
+                <th>入职日期</th>
+                <th>状态</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="empty" id="emptyState" hidden></div>
+        <div class="pagination" id="pagination"></div>
+      </section>
+    </main>
+
+    <!-- 新增 / 编辑弹窗 -->
+    <div class="modal-mask" id="modalMask">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-head">
+          <div>
+            <h3 id="modalTitle">新增员工</h3>
+            <p class="page-desc" id="modalTip"></p>
+          </div>
+          <button class="modal-close" id="modalClose" type="button" aria-label="关闭">×</button>
+        </div>
+
+        <form id="employeeForm" novalidate>
+          <div class="modal-body">
+            <div class="form-grid">
+              <div class="field">
+                <label for="f_emp_no">工号 <span class="required">*</span></label>
+                <input class="input" id="f_emp_no" maxlength="20" placeholder="如 E1001" />
+                <div class="field-error" id="e_emp_no"></div>
+              </div>
+
+              <div class="field">
+                <label for="f_name">姓名 <span class="required">*</span></label>
+                <input class="input" id="f_name" maxlength="20" placeholder="请输入姓名" />
+                <div class="field-error" id="e_name"></div>
+              </div>
+
+              <div class="field">
+                <label for="f_department">部门 <span class="required">*</span></label>
+                <input class="input" id="f_department" maxlength="50" list="deptOptions" placeholder="如 技术部" />
+                <div class="field-error" id="e_department"></div>
+              </div>
+
+              <div class="field">
+                <label for="f_position">职位 <span class="required">*</span></label>
+                <input class="input" id="f_position" maxlength="50" placeholder="如 后端工程师" />
+                <div class="field-error" id="e_position"></div>
+              </div>
+
+              <div class="field">
+                <label for="f_phone">手机号 <span class="required">*</span></label>
+                <input class="input" id="f_phone" maxlength="11" inputmode="numeric" placeholder="11 位手机号" />
+                <div class="field-error" id="e_phone"></div>
+              </div>
+
+              <div class="field">
+                <label for="f_hire_date">入职日期 <span class="required">*</span></label>
+                <input class="input" id="f_hire_date" type="date" />
+                <div class="field-error" id="e_hire_date"></div>
+              </div>
+
+              <div class="field span-2">
+                <label for="f_status">状态</label>
+                <select class="select" id="f_status">
+                  <option value="在职">在职</option>
+                  <option value="离职">离职</option>
+                </select>
+                <div class="field-error" id="e_status"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-foot">
+            <button class="btn" id="cancelBtn" type="button">取消</button>
+            <button class="btn btn-primary" id="saveBtn" type="submit">保存</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <datalist id="deptOptions"></datalist>
+
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/employees.js"></script>
+  </body>
+</html>

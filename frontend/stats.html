@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>部门统计 · 员工管理平台</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="app-header-inner">
+        <div class="app-brand"><span class="brand-mark">E</span>员工管理平台</div>
+        <nav class="nav">
+          <a href="index.html">员工列表</a>
+          <a href="stats.html" class="active">部门统计</a>
+        </nav>
+        <div class="header-user">
+          <span class="user-chip">
+            <span class="avatar" id="userAvatar">A</span>
+            <span id="userName">—</span>
+          </span>
+          <button class="btn btn-sm" id="logoutBtn" type="button">退出登录</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="page-head">
+        <div>
+          <h2 class="page-title">部门统计</h2>
+          <p class="page-desc">按部门汇总人数与平均入职时长，数据实时取自数据库</p>
+        </div>
+        <button class="btn" type="button" onclick="location.reload()">刷新数据</button>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-label">员工总数</div>
+          <div class="stat-value"><span id="totalEmployees">-</span><small>人</small></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">在职人数</div>
+          <div class="stat-value"><span id="activeEmployees">-</span><small>人</small></div>
+          <div class="cell-muted" id="activeRate"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">部门数量</div>
+          <div class="stat-value"><span id="departmentCount">-</span><small>个</small></div>
+        </div>
+      </div>
+
+      <section class="card" style="margin-bottom: 18px">
+        <div class="card-body">
+          <h3 style="margin: 0 0 16px; font-size: 15px">各部门人数分布</h3>
+          <div class="chart" id="chart"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>部门</th>
+                <th>总人数</th>
+                <th>在职人数</th>
+                <th>平均入职时长</th>
+                <th>时长对比</th>
+              </tr>
+            </thead>
+            <tbody id="statTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/stats.js"></script>
+  </body>
+</html>

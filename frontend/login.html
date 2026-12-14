@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>登录 · 员工管理平台</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="login-page">
+    <div class="login-card">
+      <div class="login-brand">
+        <span class="brand-mark">E</span>
+        <div>
+          <h1 class="login-title">员工管理平台</h1>
+          <p class="login-sub">Employee Management System</p>
+        </div>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="username">账号</label>
+          <input
+            class="input"
+            id="username"
+            name="username"
+            autocomplete="username"
+            placeholder="请输入账号"
+          />
+          <div class="field-error" id="usernameError"></div>
+        </div>
+
+        <div class="field">
+          <label for="password">密码</label>
+          <input
+            class="input"
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            placeholder="请输入密码"
+          />
+          <div class="field-error" id="passwordError"></div>
+        </div>
+
+        <button class="btn btn-primary btn-block" id="submitBtn" type="submit">登录</button>
+      </form>
+
+      <div class="login-tip">
+        默认账号：<b>admin</b>　默认密码：<b>admin123</b>
+      </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/login.js"></script>
+  </body>
+</html>
