@@ -105,21 +105,6 @@ a {
   font-size: 13px;
 }
 
-.login-tip {
-  margin-top: 20px;
-  padding: 10px 12px;
-  color: var(--muted);
-  font-size: 12.5px;
-  background: #f8fafc;
-  border: 1px dashed var(--line-strong);
-  border-radius: var(--radius);
-}
-
-.login-tip b {
-  color: var(--text);
-  font-weight: 600;
-}
-
 /* ---------------------------------------------------------------- 布局 -- */
 .app-header {
   position: sticky;
