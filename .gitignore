@@ -1,0 +1,9 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 运行时生成的 SQLite 数据库（首次启动会自动重建）
+*.db
+*.db-journal
